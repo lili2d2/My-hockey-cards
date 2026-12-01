@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Hockey Cards">
+<link rel="manifest" href="manifest.json">
+<title>MY HOCKEY CARDS</title>
+<style>
+:root{--bg:#0d141b;--panel:#17232e;--panel2:#202f3b;--line:#344451;--text:#f4f7fa;--muted:#a9b7c2;--red:#e43e48;--gold:#e7bd64;--green:#73c7a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
+header{padding:calc(env(safe-area-inset-top) + 18px) 18px 18px;background:linear-gradient(145deg,#172631,#0d141b);border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:900;letter-spacing:1.2px}.brand span{color:var(--red)}.tag{color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}
+main{padding:16px;max-width:760px;margin:auto}.hero{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.5px}.hero h1{font-size:25px;margin:5px 0 0}.add{background:var(--red);color:white;border:0;border-radius:12px;padding:12px 14px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.stat strong{font-size:27px;display:block}.stat small{color:var(--muted)}
+.section-title{font-size:13px;letter-spacing:1.4px;color:var(--muted);font-weight:800;margin:22px 0 10px}
+.shortcuts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.shortcut{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;color:var(--text);font-weight:700}
+.search{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px;margin:10px 0}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:8px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:8px 12px}.chip.active{background:var(--red);border-color:var(--red);color:white}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.photos{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#070b0f;aspect-ratio:1.42}.photos img{width:100%;height:100%;object-fit:contain;min-width:0}.placeholder{display:grid;place-items:center;color:#71818d;font-size:12px}.card-info{padding:10px}.card-info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.muted{color:var(--muted);font-size:12px;margin-top:4px}.pill{display:inline-block;font-size:10px;font-weight:800;padding:4px 7px;border-radius:99px;background:#31414e;margin-top:7px}.pill.sale{background:#5b3e20;color:#ffe0a2}.pill.trade{background:#244a40;color:#a8efd1}.pill.wish{background:#3d3158;color:#e0d1ff}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111b24;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:9px 5px calc(env(safe-area-inset-bottom) + 7px);z-index:5}.bottom button{background:none;border:0;color:var(--muted);font-size:11px;padding:6px 2px}.bottom button.active{color:white}.bottom span{display:block;font-size:19px;margin-bottom:3px}
+.empty{text-align:center;color:var(--muted);padding:30px 12px;background:var(--panel);border-radius:14px;border:1px dashed var(--line)}
+dialog{width:min(94vw,560px);max-height:90vh;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:0}dialog::backdrop{background:#000b}.modal-head{padding:17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-body{padding:16px;overflow:auto;max-height:72vh}.field{margin-bottom:12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0e171f;color:var(--text);font:inherit}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1;padding:13px;border-radius:11px;border:0;font-weight:800}.primary{background:var(--red);color:white}.secondary{background:var(--panel2);color:white}.danger{background:#542b30;color:#ffd9dc}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:10px;padding:10px}
+footer{padding:20px;text-align:center;color:#71818d;font-size:11px}
+@media(min-width:600px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand">MY HOCKEY <span>CARDS</span></div><div class="tag">YOUR COLLECTION. YOUR GAME.</div></header>
+<main id="app"></main>
+<nav class="bottom">
+<button data-tab="home" class="active"><span>⌂</span>Accueil</button>
+<button data-tab="collection"><span>▤</span>Collection</button>
+<button data-tab="market"><span>⇄</span>Ventes/échanges</button>
+<button data-tab="settings"><span>⚙</span>Réglages</button>
+</nav>
+<dialog id="editor">
+<div class="modal-head"><b id="modalTitle">Ajouter une carte</b><button class="secondary" id="closeModal">✕</button></div>
+<form id="cardForm" class="modal-body">
+<input type="hidden" id="cardId">
+<div class="two">
+<div class="field"><label>Joueur *</label><input id="player" required placeholder="Sidney Crosby"></div>
+<div class="field"><label>Équipe</label><input id="team" placeholder="Pittsburgh Penguins"></div>
+</div>
+<div class="two">
+<div class="field"><label>Marque *</label><input id="brandInput" required placeholder="Upper Deck"></div>
+<div class="field"><label>Collection / série</label><input id="setName" placeholder="MVP, Series 1..."></div>
+</div>
+<div class="two">
+<div class="field"><label>Saison</label><input id="season" placeholder="2026-27"></div>
+<div class="field"><label>Numéro de carte</label><input id="number" placeholder="#123"></div>
+</div>
+<div class="two">
+<div class="field"><label>Type / variante</label><input id="variant" placeholder="Base, Young Guns..."></div>
+<div class="field"><label>Quantité</label><input id="quantity" type="number" min="1" value="1"></div>
+</div>
+<div class="field"><label>Statut</label><select id="status"><option value="collection">Ma collection</option><option value="sale">À vendre</option><option value="trade">À échanger</option><option value="wish">Wishlist</option></select></div>
+<div class="two">
+<div class="field"><label>Photo recto</label><input id="front" type="file" accept="image/*"></div>
+<div class="field"><label>Photo verso</label><input id="back" type="file" accept="image/*"></div>
+</div>
+<div class="field"><label>Notes (état, prix souhaité...)</label><textarea id="notes" rows="2" placeholder="Facultatif"></textarea></div>
+<div class="actions"><button type="button" class="secondary" id="cancel">Annuler</button><button class="primary" type="submit">Enregistrer la carte</button></div>
+</form>
+</dialog>
+<script>
+const DB='my-hockey-cards-db', STORE='cards'; let db, tab='home', filter='all', editing=null, cards=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function allCards(){return new Promise((res,rej)=>{let r=tx().getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function save(c){return new Promise((res,rej)=>{let r=tx('readwrite').put(c);r.onsuccess=res;r.onerror=()=>rej(r.error)})}
+function remove(id){return new Promise((res,rej)=>{let r=tx('readwrite').delete(id);r.onsuccess=res;r.onerror=()=>rej(r.error)})}
+function photoURL(data){return data||''}
+function statusLabel(s){return ({collection:'Collection',sale:'À vendre',trade:'À échanger',wish:'Wishlist'})[s]||s}
+function cardHTML(c){return `<article class="card"><div class="photos">${c.front?`<img src="${photoURL(c.front)}" alt="Recto">`:'<div class="placeholder">RECTO</div>'}${c.back?`<img src="${photoURL(c.back)}" alt="Verso">`:'<div class="placeholder">VERSO</div>'}</div><div class="card-info"><b>${esc(c.player)}</b><div class="muted">${esc(c.team||'Équipe non renseignée')}</div><div class="muted">${esc(c.brand)} · ${esc(c.setName||'Série non renseignée')}</div><span class="pill ${c.status}">${statusLabel(c.status)}</span><div class="toolbar" style="margin-top:9px"><button onclick="editCard('${c.id}')">Modifier</button><button onclick="deleteCard('${c.id}')">Supprimer</button></div></div></article>`}
+function render(){
+  const total=cards.filter(c=>c.status!=='wish').reduce((n,c)=>n+(+c.quantity||1),0), available=cards.filter(c=>['sale','trade'].includes(c.status)).reduce((n,c)=>n+(+c.quantity||1),0);
+  if(tab==='home'){
+    $('app').innerHTML=`<div class="hero"><div><div class="eyebrow">TABLEAU DE BORD</div><h1>Bienvenue dans ta collection</h1></div><button class="add" onclick="newCard()">＋ Ajouter</button></div><div class="stats"><div class="stat"><strong>${total}</strong><small>Cartes possédées</small></div><div class="stat"><strong>${available}</strong><small>Disponibles à la vente / échange</small></div><div class="stat"><strong>${new Set(cards.map(c=>c.player.toLowerCase())).size}</strong><small>Joueurs référencés</small></div><div class="stat"><strong>${new Set(cards.map(c=>c.team.toLowerCase()).filter(Boolean)).size}</strong><small>Équipes référencées</small></div></div><div class="section-title">ACCÈS RAPIDE</div><div class="shortcuts"><button class="shortcut" onclick="go('collection')">▤ &nbsp; Toute ma collection</button><button class="shortcut" onclick="go('market')">⇄ &nbsp; Ventes & échanges</button><button class="shortcut" onclick="setFilter('wish');go('collection')">♡ &nbsp; Wishlist</button><button class="shortcut" onclick="newCard()">＋ &nbsp; Ajouter une carte</button></div><div class="section-title">AJOUTÉES RÉCEMMENT</div>${cards.length?`<div class="cards">${cards.slice().sort((a,b)=>b.updated-a.updated).slice(0,4).map(cardHTML).join('')}</div>`:'<div class="empty">Ta collection commence ici.<br>Ajoute ta première carte pour remplir ton musée du hockey ! 🏒</div>'}`;
+  } else if(tab==='collection'||tab==='market'){
+    let list=cards.filter(c=>tab==='market'?['sale','trade'].includes(c.status):true);
+    if(filter!=='all')list=list.filter(c=>c.status===filter);
+    $('app').innerHTML=`<div class="hero"><div><div class="eyebrow">${tab==='market'?'INVENTAIRE DISPONIBLE':'BIBLIOTHÈQUE'}</div><h1>${tab==='market'?'Ventes & échanges':'Ma collection'}</h1></div><button class="add" onclick="newCard()">＋</button></div><input class="search" id="search" placeholder="Rechercher un joueur, une équipe, une série..."><div class="filters"><button class="chip ${filter==='all'?'active':''}" onclick="setFilter('all')">Tout</button><button class="chip ${filter==='collection'?'active':''}" onclick="setFilter('collection')">Collection</button><button class="chip ${filter==='sale'?'active':''}" onclick="setFilter('sale')">À vendre</button><button class="chip ${filter==='trade'?'active':''}" onclick="setFilter('trade')">À échanger</button><button class="chip ${filter==='wish'?'active':''}" onclick="setFilter('wish')">Wishlist</button></div><div id="cardList" class="cards">${list.length?list.map(cardHTML).join(''):'<div class="empty" style="grid-column:1/-1">Aucune carte dans cette catégorie pour le moment.</div>'}</div>`;
+    $('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();let filtered=list.filter(c=>[c.player,c.team,c.brand,c.setName,c.season,c.number,c.variant].join(' ').toLowerCase().includes(q));$('cardList').innerHTML=filtered.length?filtered.map(cardHTML).join(''):'<div class="empty" style="grid-column:1/-1">Aucun résultat.</div>'});
+  } else {
+    $('app').innerHTML=`<div class="hero"><div><div class="eyebrow">TES DONNÉES</div><h1>Réglages & sauvegarde</h1></div></div><div class="panel"><b>Ta collection t'appartient.</b><p class="muted">Les cartes et les photos sont enregistrées dans le stockage local de ce navigateur. Pense à exporter régulièrement une sauvegarde et à la conserver dans Fichiers ou iCloud Drive.</p><div class="actions"><button class="primary" onclick="exportBackup()">Exporter ma sauvegarde</button><button class="secondary" onclick="$('importFile').click()">Restaurer</button></div><input id="importFile" type="file" accept="application/json,.json" hidden></div><div class="section-title">RÉSUMÉ</div><div class="panel">${cards.length} fiches enregistrées<br>${total} cartes possédées<br>${available} cartes proposées à la vente ou à l'échange</div><div class="section-title">À SAVOIR</div><div class="panel muted">Cette première version ne synchronise pas les données entre appareils. N'efface pas les données de Safari ou du site sans avoir fait une sauvegarde.</div>`;
+    $('importFile').addEventListener('change',importBackup);
+  }
+}
+function go(t){tab=t;filter='all';document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}
+function setFilter(f){filter=f;render()}
+function newCard(){editing=null;$('cardForm').reset();$('cardId').value='';$('quantity').value=1;$('modalTitle').textContent='Ajouter une carte';$('editor').showModal()}
+function editCard(id){let c=cards.find(x=>x.id===id);if(!c)return;editing=c;$('cardForm').reset();$('cardId').value=c.id;for(let k of ['player','team','brandInput','setName','season','number','variant','quantity','status','notes'])$(k).value=c[{brandInput:'brand',setName:'setName'}[k]||k]??'';$('modalTitle').textContent='Modifier la carte';$('editor').showModal()}
+async function fileData(file){if(!file)return null;return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+$('cardForm').addEventListener('submit',async e=>{e.preventDefault();let c=editing?{...editing}:{id:crypto.randomUUID(),created:Date.now()};Object.assign(c,{player:$('player').value.trim(),team:$('team').value.trim(),brand:$('brandInput').value.trim(),setName:$('setName').value.trim(),season:$('season').value.trim(),number:$('number').value.trim(),variant:$('variant').value.trim(),quantity:Math.max(1,+$('quantity').value||1),status:$('status').value,notes:$('notes').value,updated:Date.now()});let f=await fileData($('front').files[0]),b=await fileData($('back').files[0]);if(f)c.front=f;if(b)c.back=b;await save(c);$('editor').close();await refresh()});
+async function deleteCard(id){if(!confirm('Supprimer cette fiche de ta collection ?'))return;await remove(id);await refresh()}
+async function refresh(){cards=await allCards();render()}
+async function exportBackup(){let blob=new Blob([JSON.stringify({app:'MY HOCKEY CARDS',version:1,exported:new Date().toISOString(),cards},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-hockey-cards-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+async function importBackup(e){let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data.cards))throw Error('Fichier invalide');if(!confirm('Restaurer cette sauvegarde ? Les cartes portant le même identifiant seront remplacées.'))return;for(let c of data.cards)await save(c);await refresh();alert('Sauvegarde restaurée.')}catch(err){alert('Impossible de lire cette sauvegarde.')}e.target.value=''}
+document.querySelectorAll('.bottom button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+$('closeModal').onclick=$('cancel').onclick=()=>$('editor').close();
+(async()=>{try{db=await openDB();await refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});}catch(e){$('app').innerHTML='<div class="empty">Le stockage local n’est pas disponible dans ce contexte. Ouvre l’application depuis son adresse web sécurisée.</div>'}})();
+</script>
+</body></html>
